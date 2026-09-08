@@ -388,6 +388,128 @@ h2 {
   background:#eaece5;
 }
 
+.town-explorer {
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  background:#cfd5ce;
+  box-shadow:0 30px 70px rgba(28,37,31,.14);
+}
+
+.town-map {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.town-shade {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(20,29,24,.05),transparent 60%,rgba(20,29,24,.28));
+}
+
+.town-spot {
+  position:absolute;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#fff;
+}
+
+.town-spot-school { left:25%; top:24%; }
+.town-spot-commercial { left:51%; top:61%; }
+.town-spot-hospital { left:78%; top:25%; }
+.town-spot-factory { left:20%; top:72%; }
+
+.spot-pin {
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--yellow);
+  color:var(--ink);
+  box-shadow:0 0 0 7px rgba(242,223,88,.26),0 5px 18px rgba(0,0,0,.28);
+  transition:transform .25s,box-shadow .25s;
+}
+
+.spot-pin::before,.spot-pin::after {
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  border:1px solid rgba(242,223,88,.7);
+  border-radius:50%;
+  animation:spot-pulse 2.5s infinite;
+}
+
+.spot-pin::after { animation-delay:1.25s; }
+.spot-pin>span { position:relative; z-index:1; font-size:11px; font-weight:700; }
+
+.spot-name {
+  padding:5px 9px;
+  background:rgba(27,34,29,.82);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+
+.spot-card {
+  visibility:hidden;
+  position:absolute;
+  left:24px;
+  top:62px;
+  bottom:auto;
+  width:270px;
+  padding:145px 10px 16px;
+  color:var(--ink);
+  background:rgba(255,255,255,.97);
+  box-shadow:0 18px 45px rgba(16,23,18,.28);
+  opacity:0;
+  transform:translateY(8px);
+  pointer-events:none;
+  transition:opacity .22s,transform .22s,visibility .22s;
+}
+
+.town-spot-hospital .spot-card { left:auto; right:0; }
+.town-spot-commercial .spot-card { top:auto; bottom:58px; }
+.town-spot-factory .spot-card { top:auto; bottom:58px; }
+.spot-card { background-position:10px 10px; background-size:calc(100% - 20px) 125px; background-repeat:no-repeat; }
+.spot-card-school { background-image:url("../assets/images/kanchu.jpg"); }
+.spot-card-commercial { background-image:url("../assets/images/amyu.jpeg"); }
+.spot-card-hospital { background-image:url("../assets/images/hospital.jpg"); }
+.spot-card-factory { background-image:url("../assets/images/divider.png"); }
+.spot-card>span { display:block; margin:12px 8px 3px; color:var(--muted); font-size:8px; letter-spacing:.1em; }
+.spot-card h3 { margin:0 8px; font-size:17px; }
+.spot-card p { margin:7px 8px; color:var(--muted); font-size:10px; line-height:1.7; }
+.spot-card strong { display:block; margin:9px 8px 0; font-size:9px; letter-spacing:.08em; }
+
+.town-spot:hover,.town-spot:focus-visible { z-index:5; }
+.town-spot:hover .spot-pin,.town-spot:focus-visible .spot-pin { transform:scale(1.12); box-shadow:0 0 0 10px rgba(242,223,88,.32),0 8px 24px rgba(0,0,0,.32); }
+.town-spot:hover .spot-card,.town-spot:focus-visible .spot-card { visibility:visible; opacity:1; transform:translateY(0); }
+
+.town-guide {
+  position:absolute;
+  left:25px;
+  bottom:20px;
+  z-index:2;
+  padding:12px 16px;
+  background:rgba(27,34,29,.86);
+  color:#fff;
+}
+.town-guide>span { font-size:8px; letter-spacing:.15em; color:var(--yellow); }
+.town-guide p { font-size:10px; }
+.town-guide i { display:inline-block; width:6px; height:6px; margin-right:6px; border-radius:50%; background:var(--yellow); }
+
+@keyframes spot-pulse {
+  0% { transform:scale(.85); opacity:0; }
+  35% { opacity:.8; }
+  100% { transform:scale(1.7); opacity:0; }
+}
+
 .section-heading {
   display:flex;
   justify-content:space-between;
@@ -630,6 +752,113 @@ footer {
   font-size:9px;
 }
 
+/* Project gallery */
+.gallery-page .header {
+  background:rgba(25,32,28,.96);
+}
+.gallery-close {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+.gallery-close span {
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:50%;
+  font-size:20px;
+  font-weight:300;
+}
+.gallery-hero {
+  padding:150px 0 75px;
+  background:var(--paper);
+}
+.breadcrumb {
+  display:flex;
+  gap:12px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:.08em;
+}
+.gallery-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-top:70px;
+}
+.gallery-title p {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.12em;
+}
+.gallery-title h1 {
+  margin:14px 0 10px;
+  font-size:clamp(38px,5vw,70px);
+  line-height:1.35;
+  letter-spacing:.03em;
+}
+.gallery-title>span {
+  color:#e5e7df;
+  font-size:clamp(100px,15vw,210px);
+  line-height:.8;
+  font-weight:800;
+}
+.gallery-content {
+  background:#eaece5;
+}
+.gallery-feature {
+  margin-top:55px;
+}
+.gallery-feature img {
+  width:100%;
+  max-height:720px;
+  object-fit:cover;
+}
+.gallery-feature figcaption {
+  display:flex;
+  justify-content:space-between;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.08em;
+}
+.gallery-placeholder {
+  display:grid;
+  grid-template-columns:.45fr 1fr 1fr;
+  gap:50px;
+  align-items:start;
+  margin:80px 0;
+  padding:50px;
+  border:1px dashed #b9beb5;
+}
+.gallery-placeholder>span {
+  font-size:9px;
+  letter-spacing:.14em;
+}
+.gallery-placeholder h2 {
+  font-size:28px;
+  line-height:1.7;
+}
+.gallery-placeholder p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+.back-link {
+  display:inline-flex;
+  align-items:center;
+  gap:18px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--ink);
+  font-size:11px;
+}
+
 @media(min-width:1600px) {
   .hero-bottom {
     left:calc((100% - 1280px)/2);
@@ -823,10 +1052,14 @@ footer {
   .section-heading>p {
     margin-top:20px;
   }
-  .works-grid {
-    grid-template-columns:1fr;
-    gap:36px;
+  .town-explorer {
+    aspect-ratio:16 / 10;
   }
+  .spot-pin { width:38px; height:38px; }
+  .spot-name { display:none; }
+  .spot-card { display:none; }
+  .town-guide { left:12px; right:12px; bottom:12px; padding:10px 12px; }
+  .town-guide p { font-size:9px; }
   .work-image {
     aspect-ratio:1.4;
   }
@@ -886,6 +1119,41 @@ footer {
   footer {
     padding-top:35px;
   }
+  .gallery-close {
+    gap:8px;
+    font-size:8px;
+  }
+  .gallery-close span {
+    width:32px;
+    height:32px;
+  }
+  .gallery-hero {
+    padding:120px 0 55px;
+  }
+  .gallery-title {
+    margin-top:45px;
+  }
+  .gallery-title h1 {
+    font-size:32px;
+  }
+  .gallery-title>span {
+    font-size:90px;
+  }
+  .gallery-feature {
+    margin-top:35px;
+  }
+  .gallery-feature img {
+    min-height:270px;
+  }
+  .gallery-placeholder {
+    grid-template-columns:1fr;
+    gap:18px;
+    margin:50px 0;
+    padding:28px;
+  }
+  .gallery-placeholder h2 {
+    font-size:23px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -894,6 +1162,9 @@ footer {
   }
   *,*::before,*::after {
     transition:none!important;
+  }
+  .spot-pin::before,.spot-pin::after {
+    animation:none;
   }
   .hero-video {
     visibility:hidden;

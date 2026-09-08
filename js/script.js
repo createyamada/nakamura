@@ -7,6 +7,7 @@ function closeMenu(returnFocus = false) {
   menuButton.setAttribute('aria-label', 'メニューを開く');
   if (returnFocus) menuButton.focus();
 }
+if (menuButton && navigation) {
 menuButton.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') !== 'true';
   navigation.classList.toggle('is-open', isOpen);
@@ -26,6 +27,7 @@ document.querySelector('.header').addEventListener('focusout', event => {
   if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
 });
 mobile.addEventListener('change', () => closeMenu());
+}
 const video = document.querySelector('.hero-video');
 const videoButton = document.querySelector('.video-toggle');
 if (video && videoButton) {
