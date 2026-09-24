@@ -424,6 +424,7 @@ h2 {
 .town-spot-hospital { left:78%; top:22%; }
 .town-spot-restaurant { left:43%; top:62%; }
 .town-spot-senior { left:72%; top:58%; }
+.town-spot-nursery { left:9%; top:37%; }
 
 .spot-pin {
   display:grid;
@@ -486,6 +487,7 @@ h2 {
 .spot-card-hospital { background-image:url("../assets/images/hospital.jpg"); }
 .spot-card-restaurant { background-image:url("../assets/images/works-restaurant.png"); }
 .spot-card-senior { background-image:url("../assets/images/works-senior.png"); }
+.spot-card-nursery { background-image:url("../assets/images/works-nursery.png"); }
 .spot-card>span { display:block; margin:12px 8px 3px; color:var(--muted); font-size:8px; letter-spacing:.1em; }
 .spot-card h3 { margin:0 8px; font-size:17px; }
 .spot-card p { margin:7px 8px; color:var(--muted); font-size:10px; line-height:1.7; }
