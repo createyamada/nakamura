@@ -847,10 +847,15 @@ footer {
   padding: 50px 0 25px;
 }
 
-.footer-top,
-.footer-bottom {
+.footer-top {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: center;
   align-items: center;
 }
 
