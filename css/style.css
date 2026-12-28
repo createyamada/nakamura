@@ -338,46 +338,57 @@ h2 {
   margin-top: 20px;
 }
 
-.service-visual {
-  position: relative;
-  min-height: 330px;
-  overflow: hidden;
-  background: #fff;
+.service-gallery h3 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 3vw, 28px);
 }
 
-.service-visual > img {
-  width: 100%;
-  height: 330px;
-  object-fit: cover;
-  object-position: center;
-}
-
-.service-caption {
-  position: absolute;
-  inset: 0 auto 0 0;
-  padding: 48px;
-  background: linear-gradient(90deg, #fffffffa 65%, #ffffff00);
-  width: 55%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-
-.service-caption > span {
-  font-size: 9px;
-  letter-spacing: 0.15em;
-  color: var(--muted);
-}
-
-.service-caption h3 {
-  font-size: 28px;
-  margin: 9px 0;
-}
-
-.service-caption p {
+.service-gallery-note {
+  margin: 0 0 16px;
   font-size: 12px;
   color: var(--muted);
+}
+
+.service-gallery-slide {
+  margin: 0;
+  background: #222823;
+  color: #fff;
+}
+
+.service-gallery-slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.service-gallery-slide figcaption {
+  padding: 12px 16px;
+}
+
+.service-gallery-controls:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.service-gallery-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.service-gallery-controls button:is(:hover, :focus-visible) {
+  background: var(--yellow);
+}
+
+.service-gallery-count {
+  font-variant-numeric: tabular-nums;
 }
 
 .text-link {
@@ -387,16 +398,6 @@ h2 {
   font-size: 11px;
   display: flex;
   gap: 65px;
-}
-
-.visual-number {
-  position: absolute;
-  right: 25px;
-  bottom: 10px;
-  color: #22282335;
-  font-size: 70px;
-  font-weight: 300;
-  line-height: 1.2;
 }
 
 .works {
@@ -721,21 +722,40 @@ h2 {
   margin-top: 55px;
 }
 
-.about-copy {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 24px;
-  line-height: 2.2;
+.president-message h2 {
+  font-size: clamp(27px, 4vw, 42px);
 }
 
-.about-mark {
-  display: block;
-  font-size: 160px;
-  color: #e6e8df;
-  line-height: 1;
-  font-weight: 800;
-  margin-top: 38px;
-  letter-spacing: -0.07em;
+.president-message-body {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.president-message-body p + p {
+  margin-top: 12px;
+}
+
+.president-signature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px 14px;
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.president-signature span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.president-signature strong {
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .company-list > div {
@@ -1174,22 +1194,6 @@ footer {
   .intro-copy {
     font-size: 12px;
   }
-  .service-visual,
-  .service-visual > img {
-    min-height: 340px;
-    height: 340px;
-  }
-  .service-visual > img {
-    object-position: 65% center;
-  }
-  .service-caption {
-    padding: 28px;
-    width: 85%;
-    background: linear-gradient(90deg, #fffffff5 40%, #ffffff60);
-  }
-  .service-caption h3 {
-    font-size: 25px;
-  }
   .section-heading {
     display: block;
     margin: 35px 0;
@@ -1226,9 +1230,6 @@ footer {
     grid-template-columns: 1fr;
     gap: 35px;
     margin-top: 35px;
-  }
-  .about-mark {
-    display: none;
   }
   .company-list > div {
     grid-template-columns: 115px 1fr;

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="必要なインフラを、必要な場所に。株式会社ナカムラのガス配管工事、施工実績、会社概要をご紹介します。" />
   <meta name="theme-color" content="#222823" />
-  <title>株式会社ナカムラ｜暮らしの、その先をつなぐ。</title>
+  <title>株式会社ナカムラ</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <script src="js/script.js" defer></script>
@@ -33,7 +33,7 @@
       <div class="hero-overlay"></div>
       <div class="hero-content container">
         <h1 id="hero-title">
-          生活を支え、<br />未来に<span class="accent">つなぐ。</span>
+          生活を支え、未来に<span class="accent">つなぐ。</span>
         </h1>
         <a class="pill" href="#service">ナカムラの仕事を知る <span aria-hidden="true">↗</span></a>
       </div>
@@ -63,16 +63,29 @@
             </p>
           </div>
         </div>
-        <div class="service-visual">
-          <img src="assets/images/divider.png" alt="幾重にもつながるインフラ設備の配管" loading="lazy" />
-          <div class="service-caption">
-            <span>OUR BUSINESS</span>
-            <h3>ガス配管工事</h3>
-            <p>つなぐ技術で、日常を支える。</p>
-            <a class="text-link" href="#works">施工実績を見る <span aria-hidden="true">↗</span></a>
+        <section class="service-gallery" aria-labelledby="service-gallery-title">
+          <div class="service-gallery-slides" id="service-gallery-slides">
+            <figure class="service-gallery-slide">
+              <img src="assets/images/service-pipe-alignment.webp" alt="機械室で作業員が配管の位置を合わせている様子" loading="lazy" />
+              <figcaption>配管の位置合わせ</figcaption>
+            </figure>
+            <figure class="service-gallery-slide">
+              <img src="assets/images/service-pipe-connection.webp" alt="工具を使って配管の継手を締めている様子" loading="lazy" />
+              <figcaption>配管の接続作業</figcaption>
+            </figure>
+            <figure class="service-gallery-slide">
+              <img src="assets/images/service-pipe-inspection.webp" alt="作業員が天井付近に取り付けた配管を確認している様子" loading="lazy" />
+              <figcaption>取り付けた配管の確認</figcaption>
+            </figure>
           </div>
-          <span class="visual-number" aria-hidden="true">01</span>
-        </div>
+          <div class="service-gallery-controls" hidden>
+            <button type="button" class="service-gallery-prev" aria-label="前の写真"
+              aria-controls="service-gallery-slides">←</button>
+            <span class="service-gallery-count" role="status" aria-atomic="true"></span>
+            <button type="button" class="service-gallery-next" aria-label="次の写真"
+              aria-controls="service-gallery-slides">→</button>
+          </div>
+        </section>
       </div>
     </section>
     <section class="works section" id="works" aria-labelledby="works-title">
@@ -203,12 +216,21 @@
           <span>03 / ABOUT US</span><span>会社情報</span>
         </div>
         <div class="about-grid">
-          <div>
-            <h2 id="about-title">確かな技術。<br />誠実な仕事。</h2>
-            <p class="about-copy">
-              人と街のこれからを、足元から。<br />私たちは株式会社ナカムラです。
+          <div class="president-message">
+            <h2 id="about-title">代表者挨拶</h2>
+            <div class="president-message-body">
+              <p>
+                近年深刻な職人不足が進む一方で、AIの活用によって事務作業等の業務効率化が進んでいます。そのような状況でも、配管工事は今もなお人の手と確かな経験が必要です。</br>
+                建物の配管えは意識してみなければ気にならないほど、当たり前のように私たちの生活に溶け込んでいます。配管がなければ、生活の重要インフラを失い生活に大きな支障をきたします。配管はいわば、建物の中で黙々と私たちのインフラを支えている「縁の下の力持ち」です。見えないところにこそ、職人の技術と責任が詰まっております。</br>
+                だからこそ、この仕事には、これからも必要とされ続け、この仕事で身に着けた技術は一生の財産になると考えております。</br>
+                株式会社ナカムラでは、経験の有無にかかわらず、意欲をもって一歩を踏み出せる方を歓迎いたします。最初は道具の名前を覚えるところからでも大丈夫です。まずは仕事を見て、体験してみることからでも構いません。</br>
+                少しでも興味を持っていただけましたら、ぜひ私たちと一緒に、建物と暮らしを支える仕事を始めてみませんか</br>
+              </p>
+            </div>
+            <p class="president-signature">
+              <span>代表取締役社長</span>
+              <strong>中村 将人</strong>
             </p>
-            <span class="about-mark" aria-hidden="true">N.</span>
           </div>
           <dl class="company-list">
             <div>

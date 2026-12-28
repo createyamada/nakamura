@@ -52,3 +52,26 @@ if (video && videoButton) {
   reducedMotion.addEventListener('change', applyMotionPreference);
   applyMotionPreference();
 }
+
+const serviceGallery = document.querySelector('.service-gallery');
+if (serviceGallery) {
+  const slides = [...serviceGallery.querySelectorAll('.service-gallery-slide')];
+  const controls = serviceGallery.querySelector('.service-gallery-controls');
+  const count = serviceGallery.querySelector('.service-gallery-count');
+  let currentSlide = 0;
+
+  if (slides.length > 1) {
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, position) => {
+        slide.hidden = position !== currentSlide;
+      });
+      count.textContent = `${currentSlide + 1} / ${slides.length}`;
+    }
+
+    serviceGallery.querySelector('.service-gallery-prev').addEventListener('click', () => showSlide(currentSlide - 1));
+    serviceGallery.querySelector('.service-gallery-next').addEventListener('click', () => showSlide(currentSlide + 1));
+    showSlide(0);
+    controls.hidden = false;
+  }
+}
