@@ -16,5 +16,5 @@ document.querySelector('#gallery-location').textContent = project.location;
 document.querySelector('#gallery-number').textContent = project.number;
 const galleryImage = document.querySelector('#gallery-image');
 galleryImage.src = project.image;
-galleryImage.alt = `${project.title}の施工実績写真`;
+galleryImage.alt = project.caption;
 document.querySelector('#gallery-caption').textContent = project.caption;
