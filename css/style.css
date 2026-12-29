@@ -179,9 +179,13 @@ button:focus-visible {
 }
 
 .eyebrow {
-  font-size: 10px;
+  font-size: clamp(16px, 1.1rem + 0.5vw, 23px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: end;
+  /* font-size: 10px; */
   letter-spacing: 0.18em;
-  font-weight: 600;
+  /* font-weight: 600; */
   display: flex;
   align-items: center;
   gap: 10px;
@@ -287,7 +291,9 @@ button:focus-visible {
 
 .section-label {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
+  gap: 12px;
   border-top: 1px solid var(--line);
   padding-top: 17px;
   font-size: 10px;
@@ -295,7 +301,14 @@ button:focus-visible {
   font-weight: 600;
 }
 
-.section-label > span:first-child:before {
+.section-label > span {
+  font-size: clamp(16px, 1.1rem + 0.5vw, 23px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: end;
+}
+
+/* .section-label > span:first-child:before {
   content: "";
   display: inline-block;
   width: 6px;
@@ -303,7 +316,7 @@ button:focus-visible {
   background: var(--ink);
   margin-right: 12px;
   vertical-align: 2px;
-}
+} */
 
 h2 {
   font-size: clamp(29px, 3.2vw, 46px);
